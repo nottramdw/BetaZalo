@@ -1,3 +1,5 @@
 /windows/target/
 /mac/build/
 .DS_Store
+.claude/
+Thumbs.db

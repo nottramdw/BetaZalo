@@ -2,7 +2,7 @@
 
 Chạy nhiều tài khoản **Zalo PC** trên cùng một máy tính. Mỗi tài khoản dùng một thư mục dữ liệu riêng; ứng dụng Zalo gốc không bị sửa và không bị chèn mã.
 
-Phát triển bởi **Betacom** — https://github.com/betacomagency2026/BetaZalo
+Phát triển bởi **Betacom** — https://github.com/nottramdw/BetaZalo
 
 | Nền tảng | Thư mục | Công nghệ | Tài liệu |
 |---|---|---|---|

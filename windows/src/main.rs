@@ -43,8 +43,8 @@ use ui::*;
 pub const APP_NAME: &str = "Betacom";
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const DEVELOPER: &str = "Betacom";
-pub const DEVELOPER_URL: &str = "https://github.com/betacomagency2026/BetaZalo";
-pub const UPDATE_URL: &str = "https://github.com/betacomagency2026/BetaZalo/releases";
+pub const DEVELOPER_URL: &str = "https://github.com/nottramdw/BetaZalo";
+pub const UPDATE_URL: &str = "https://github.com/nottramdw/BetaZalo/releases";
 
 const MAIN_CLASS: &str = "BetacomMain";
 const PANE_CLASS: &str = "BetacomPane";

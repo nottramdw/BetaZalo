@@ -4,7 +4,7 @@ Phiên bản 0.3.4.
 
 Chạy nhiều tài khoản **Zalo** trên cùng một máy Mac. Mỗi tài khoản có một thư mục dữ liệu riêng; Betacom nằm gọn trên thanh menu (góc trên bên phải màn hình) để mở và chuyển nhanh giữa các tài khoản.
 
-Phát triển bởi **Betacom** — https://github.com/betacomagency2026/BetaZalo
+Phát triển bởi **Betacom** — https://github.com/nottramdw/BetaZalo
 
 - Dùng chính **ứng dụng Zalo gốc**: không sửa Zalo, không chèn mã vào Zalo.
 - Nhẹ (khoảng 1 MB), không quảng cáo, **không kết nối Internet**, không thu thập dữ liệu.

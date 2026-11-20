@@ -4,8 +4,8 @@ import UniformTypeIdentifiers
 let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.3.4"
 
 enum Links {
-    static let developer = URL(string: "https://github.com/betacomagency2026/BetaZalo")!
-    static let update = URL(string: "https://github.com/betacomagency2026/BetaZalo/releases")!
+    static let developer = URL(string: "https://github.com/nottramdw/BetaZalo")!
+    static let update = URL(string: "https://github.com/nottramdw/BetaZalo/releases")!
     static let zaloDownload = URL(string: "https://zalo.me/pc")!
 }
 
@@ -362,7 +362,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let message = """
         Chạy nhiều tài khoản Zalo trên cùng một máy Mac.
 
-        Phát triển bởi Betacom — https://github.com/betacomagency2026/BetaZalo
+        Phát triển bởi Betacom — https://github.com/nottramdw/BetaZalo
         Giấy phép MIT — miễn phí, mã nguồn mở, không quảng cáo.
 
         Quyền riêng tư:

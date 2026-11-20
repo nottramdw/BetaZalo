@@ -19,7 +19,7 @@ BEGIN
       VALUE "OriginalFilename", "betacom.exe"
       VALUE "InternalName", "Betacom"
       VALUE "LegalCopyright", "Copyright (c) 2026 Betacom. MIT License"
-      VALUE "Comments", "https://github.com/betacomagency2026/BetaZalo"
+      VALUE "Comments", "https://github.com/nottramdw/BetaZalo"
     END
   END
   BLOCK "VarFileInfo"

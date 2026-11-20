@@ -19,3 +19,4 @@
 - 2026-11-17: macOS: id tài khoản chỉ gồm chữ, số, `_`, `-` và không trùng; config có id sai được sao lưu rồi bỏ các tài khoản đó.
 - 2026-11-17: Bản macOS được build trên GitHub Actions (`.github/workflows/build-mac.yml`, `macos-latest`) khi `mac/**` đổi hoặc chạy tay; tải `Betacom-mac.zip` từ artifact của lần chạy.
 - 2026-11-17: macOS: mở lại Betacom khi đang chạy (cùng bản hoặc bản sao khác) thì bật menu thanh menu; biểu tượng bị che thì bật menu tại con trỏ chuột.
+- 2026-11-20: Chuyển repo sang tài khoản cá nhân `nottramdw/BetaZalo` (public) để tránh phí org; liên kết trang chủ, kiểm tra phiên bản và tài liệu trỏ tới repo mới. Public toàn bộ cây thư mục, kể cả `CLAUDE.md`, `docs/`, `plans/`; giữ email commit hiện tại; `.claude/` bị ignore.

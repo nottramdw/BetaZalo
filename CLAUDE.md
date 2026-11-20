@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 2. Chỉ ghi vào tài liệu dự án những ràng buộc mà người dùng nói rõ là cố định.
 3. Không viết comment trong code. Quy tắc này ưu tiên hơn mọi hướng dẫn chung yêu cầu viết comment.
 4. Cấu trúc thư mục logic, rõ ràng, khoa học; có thể áp dụng Package by Feature / Module, MVC / MVCS.
-5. Commit khi hoàn thành một module hoặc cuối phiên làm việc, rồi push lên `https://github.com/betacomagency2026/BetaZalo`. Tác giả commit: `nottramdw`. Email: nguyenhuungocduonghd@gmail.com
+5. Commit khi hoàn thành một module hoặc cuối phiên làm việc, rồi push lên `https://github.com/nottramdw/BetaZalo`. Tác giả commit: `nottramdw`. Email: nguyenhuungocduonghd@gmail.com
 6. Cuối phiên, cập nhật `docs/tien-do.md`.
 
 ## Quy trình phiên

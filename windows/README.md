@@ -2,7 +2,7 @@
 
 Chạy nhiều tài khoản **Zalo PC** trên cùng một máy tính Windows. Mỗi tài khoản có một vùng dữ liệu riêng và hiện thành một tab ở thanh bên trái.
 
-Phát triển bởi **Betacom** — https://github.com/betacomagency2026/BetaZalo
+Phát triển bởi **Betacom** — https://github.com/nottramdw/BetaZalo
 
 - Dùng chính **ứng dụng Zalo PC gốc**: không sửa Zalo, không chèn mã vào Zalo.
 - Mỗi tài khoản một thư mục dữ liệu riêng, không lẫn phiên đăng nhập.
@@ -28,7 +28,7 @@ Mẹo:
 - Nút **«** cạnh chữ Betacom để thu gọn thanh tài khoản, **»** để mở rộng lại.
 - **Cài đặt**: thông báo, ẩn nội dung tin trong thông báo, chạy ẩn dưới khay, khởi động cùng Windows.
 - Bấm **Tắt** để tắt một tài khoản; tài khoản đó giữ nguyên trạng thái tắt cho tới khi bạn bấm **Mở Zalo**.
-- **Cài đặt → Kiểm tra phiên bản mới** mở trang https://github.com/betacomagency2026/BetaZalo/releases (Betacom không tự kết nối mạng để kiểm tra).
+- **Cài đặt → Kiểm tra phiên bản mới** mở trang https://github.com/nottramdw/BetaZalo/releases (Betacom không tự kết nối mạng để kiểm tra).
 - Nếu Zalo hiện trắng/đen hoặc không gõ được chữ khi nhúng: **Cài đặt → Hiển thị: cửa sổ Zalo gắn kèm**.
 - Bấm X thì Betacom chạy ẩn dưới khay để vẫn nhận thông báo. Muốn thoát hẳn: chuột phải biểu tượng Betacom ở khay → **Thoát Betacom**.
 

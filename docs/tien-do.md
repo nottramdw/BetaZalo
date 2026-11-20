@@ -34,6 +34,11 @@ Plan `plans/20261117-pending-bug-fixes`: xong mã 5 phase. Windows build, clippy
 - Thêm workflow `build-mac.yml`: build bản macOS trên máy `macos-latest` của GitHub Actions (`macos-14` không còn được hỗ trợ). Lần chạy đầu biên dịch đạt, chỉ còn cảnh báo `fullPath(forApplication:)` đã lỗi thời; `Betacom-mac.zip` (universal, ký ad-hoc) lấy từ artifact.
 - Người dùng báo mở bản Mac không thấy gì. CI chạy thử trên macOS 26.7.2: app khởi động, có biểu tượng thanh menu và hộp thoại chào mừng. Sửa: mở lại Betacom khi đang chạy thì bật menu (`applicationShouldHandleReopen`, bản sao thứ hai gửi `DistributedNotification`), biểu tượng bị che thì bật menu tại con trỏ; lời chào nhắc trường hợp tai thỏ. Workflow thêm bước chạy thử: mở lần đầu, mở lại, mở bản sao thứ hai, kiểm tra chỉ một tiến trình và không có báo cáo crash, chụp màn hình.
 
+### 2026-11-20
+
+- Rà soát trước khi public: không có secret, token, khóa riêng hay đường dẫn cục bộ trong 33 commit. Thêm `.claude/`, `Thumbs.db` vào `.gitignore`.
+- Đổi URL repo `betacomagency2026/BetaZalo` thành `nottramdw/BetaZalo` trong mã Windows, macOS, `app.rc`, README, `CLAUDE.md`. Tạo repo public `nottramdw/BetaZalo`, đổi remote `origin`, push. Build, clippy, fmt bản Windows đạt.
+
 ## Việc tiếp theo
 
 - Chạy thử bản macOS từ artifact `Betacom-mac.zip` trên máy Mac: mở/tắt, thoát Betacom rồi mở lại (nhận lại phiên), xóa tài khoản đang chạy, "Tắt Zalo và thoát", mở hai bản, chạy từ thư mục Downloads (App Translocation), từ chối quyền Automation, đổi vị trí Zalo.app rồi mở lại Betacom, thoát rồi mở lại ngay trong lúc đang tắt Zalo.
@@ -54,3 +59,4 @@ Plan `plans/20261117-pending-bug-fixes`: xong mã 5 phase. Windows build, clippy
 - `UPDATE_URL` trỏ tới trang releases còn trống cho tới khi có quy trình phát hành.
 - Kiểm chứng khi thử tay: Zalo có lưu đường dẫn tuyệt đối (thư mục tải, tệp cục bộ) trong profile không; nếu có, tệp cũ mất sau khi đổi `MultiZ` thành `Betacom`.
 - Hướng phát triển: CI GitHub Actions (build, clippy, fmt) và phát hành `betacom.exe` kèm `SHA256SUMS.txt`; phím tắt Ctrl+1..9, nhớ vị trí cửa sổ, toast kích hoạt đúng tài khoản (W7, W10).
+- Xóa hoặc lưu trữ repo cũ `betacomagency2026/BetaZalo` trên org sau khi xác nhận repo mới đầy đủ.
