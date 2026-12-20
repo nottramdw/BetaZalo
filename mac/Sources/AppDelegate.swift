@@ -1,7 +1,7 @@
 import AppKit
 import UniformTypeIdentifiers
 
-let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.3.4"
+let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0.4.0"
 
 enum Links {
     static let developer = URL(string: "https://github.com/nottramdw/BetaZalo")!
@@ -39,6 +39,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         LoginItem.refreshIfEnabled()
         launcher.restore()
         reopenPrevious()
+        if store.bot.enabled && !store.bot.token.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            BotService.shared.apply(store.bot)
+        }
 
         if store.readOnly {
             DispatchQueue.main.async {
@@ -143,6 +146,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(login)
         menu.addItem(item("Chọn vị trí Zalo.app…", #selector(chooseZalo)))
         menu.addItem(item("Mở thư mục dữ liệu", #selector(openDataFolder)))
+        let botItem = item("Trả lời tự động (Bot)…", #selector(botSettings))
+        botItem.state = store.bot.enabled ? .on : .off
+        menu.addItem(botItem)
 
         menu.addItem(.separator())
         menu.addItem(item("Kiểm tra phiên bản mới…", #selector(openLink(_:)), link: Links.update))
@@ -348,6 +354,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         NSWorkspace.shared.open(store.root)
     }
 
+    @objc private func botSettings() {
+        guard let updated = BotSettingsController.present(config: store.bot) else { return }
+        let changed = updated != store.bot
+        store.setBot(updated)
+        writeLog("Đã lưu cài đặt trả lời tự động")
+        if changed {
+            BotService.shared.apply(updated)
+        }
+    }
+
     @objc private func openLink(_ sender: NSMenuItem) {
         if let url = sender.representedObject as? URL {
             NSWorkspace.shared.open(url)
@@ -366,7 +382,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Giấy phép MIT — miễn phí, mã nguồn mở, không quảng cáo.
 
         Quyền riêng tư:
-        • Betacom không kết nối Internet và không thu thập dữ liệu gì.
+        • Betacom không kết nối Internet khi bạn không bật Trả lời tự động (Bot).
+        • Betacom không thu thập dữ liệu gì.
         • Mỗi tài khoản Zalo có một thư mục dữ liệu riêng trên máy bạn.
         • Betacom không sửa và không chèn mã vào Zalo.
 
@@ -415,6 +432,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        BotService.shared.stop()
         try? FileManager.default.removeItem(at: AppDelegate.quittingMarker)
     }
 

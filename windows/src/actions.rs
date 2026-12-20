@@ -392,7 +392,8 @@ pub(crate) fn show_about() {
          Phát triển bởi {DEVELOPER} — {DEVELOPER_URL}\n\
          Giấy phép MIT — miễn phí, mã nguồn mở, không quảng cáo.\n\n\
          Quyền riêng tư:\n\
-         • {APP_NAME} không kết nối Internet và không thu thập dữ liệu gì.\n\
+         • {APP_NAME} không kết nối Internet khi bạn không bật Trả lời tự động (Bot).\n\
+         • {APP_NAME} không thu thập dữ liệu gì.\n\
          • Mỗi tài khoản Zalo có một thư mục dữ liệu riêng trên máy bạn.\n\
          • {APP_NAME} không sửa và không chèn mã vào Zalo.\n\n\
          {APP_NAME} không phải sản phẩm chính thức của Zalo / VNG.\n\n\
@@ -404,8 +405,8 @@ pub(crate) fn show_about() {
 }
 
 pub(crate) fn settings_menu(x: i32, y: i32) {
-    let Some((embed, notify, hide, tray_close)) =
-        with_app(|a| (a.cfg.embed, a.cfg.notify, a.cfg.hide_content, a.cfg.close_to_tray))
+    let Some((embed, notify, hide, tray_close, bot_on)) =
+        with_app(|a| (a.cfg.embed, a.cfg.notify, a.cfg.hide_content, a.cfg.close_to_tray, a.cfg.bot.enabled))
     else {
         return;
     };
@@ -422,6 +423,8 @@ pub(crate) fn settings_menu(x: i32, y: i32) {
         (0, "", false, true),
         (8, "Chọn vị trí Zalo.exe…", false, true),
         (9, "Mở thư mục dữ liệu", false, true),
+        (0, "", false, true),
+        (17, "Trả lời tự động (Bot)…", bot_on, true),
         (0, "", false, true),
         (16, "Kiểm tra phiên bản mới…", false, true),
         (12, "Trang chủ Betacom", false, true),
@@ -466,6 +469,7 @@ pub(crate) fn settings_menu(x: i32, y: i32) {
         }
         8 => pick_exe(),
         9 => open_path(&util::data_root().to_string_lossy()),
+        17 => bot_settings(),
         16 => open_path(UPDATE_URL),
         12 => open_path(DEVELOPER_URL),
         13 => {
@@ -473,6 +477,24 @@ pub(crate) fn settings_menu(x: i32, y: i32) {
         }
         14 => show_about(),
         _ => {}
+    }
+}
+
+pub(crate) fn bot_settings() {
+    let main = hwnd_main();
+    let Some(cur) = with_app(|a| a.cfg.bot.clone()) else { return };
+    let Some(new_cfg) = dialog::bot_dialog(main, &cur) else { return };
+    let changed = new_cfg != cur;
+    let run = with_app(|a| {
+        a.cfg.bot = new_cfg;
+        a.cfg.save();
+        a.cfg.bot.clone()
+    });
+    log("Đã lưu cài đặt trả lời tự động");
+    if changed {
+        if let Some(cfg) = run {
+            bot::apply(&cfg);
+        }
     }
 }
 
@@ -577,6 +599,7 @@ pub(crate) fn exit_app() {
             return;
         }
     }
+    bot::stop();
     let h = with_app(|a| {
         unsafe { KillTimer(a.hwnd, TIMER_TICK) };
         let ids: Vec<String> = a.sessions.keys().cloned().collect();

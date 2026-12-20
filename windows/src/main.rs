@@ -2,6 +2,7 @@
 
 mod actions;
 mod avatar;
+mod bot;
 mod config;
 mod dialog;
 mod embed;
@@ -1071,6 +1072,7 @@ unsafe extern "system" fn main_proc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM
             0
         }
         WM_DESTROY => {
+            bot::stop();
             with_app(|a| {
                 if a.save_due.take().is_some() {
                     a.cfg.save();
@@ -1330,6 +1332,10 @@ fn main() {
         }
         SetTimer(hwnd, TIMER_TICK, 400, None);
         watcher::start(hwnd as isize);
+        let bot_cfg = with_app(|a| a.cfg.bot.clone()).unwrap_or_default();
+        if bot_cfg.enabled && !bot_cfg.token.trim().is_empty() {
+            bot::apply(&bot_cfg);
+        }
         if read_only {
             msgbox(
                 &format!(

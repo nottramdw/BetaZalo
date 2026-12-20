@@ -1,6 +1,6 @@
 [package]
 name = "betacom"
-version = "0.3.4"
+version = "0.4.0"
 edition = "2021"
 description = "Betacom - chạy nhiều tài khoản Zalo PC trên một máy tính"
 authors = ["Betacom"]
@@ -21,6 +21,7 @@ features = [
   "Win32_Security",
   "Win32_Graphics_Gdi",
   "Win32_Graphics_GdiPlus",
+  "Win32_Networking_WinHttp",
   "Win32_System_LibraryLoader",
   "Win32_System_Diagnostics_Debug",
   "Win32_System_Threading",

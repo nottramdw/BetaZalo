@@ -1,13 +1,14 @@
 # Betacom cho Mac
 
-Phiên bản 0.3.4.
+Phiên bản 0.4.0.
 
 Chạy nhiều tài khoản **Zalo** trên cùng một máy Mac. Mỗi tài khoản có một thư mục dữ liệu riêng; Betacom nằm gọn trên thanh menu (góc trên bên phải màn hình) để mở và chuyển nhanh giữa các tài khoản.
 
 Phát triển bởi **Betacom** — https://github.com/nottramdw/BetaZalo
 
 - Dùng chính **ứng dụng Zalo gốc**: không sửa Zalo, không chèn mã vào Zalo.
-- Nhẹ (khoảng 1 MB), không quảng cáo, **không kết nối Internet**, không thu thập dữ liệu.
+- Trả lời tự động tin nhắn đến **Zalo Bot** (tùy chọn): theo từ khóa, câu trả lời mặc định hoặc AI tương thích OpenAI.
+- Nhẹ (khoảng 1 MB), không quảng cáo, **không kết nối Internet** trừ khi bạn bật Trả lời tự động (Bot), không thu thập dữ liệu.
 - Chạy từ macOS 12 Monterey trở lên, máy Intel và chip Apple.
 - Miễn phí, mã nguồn mở (MIT).
 
@@ -24,6 +25,7 @@ Trong menu:
 
 - Chấm xanh trên ảnh đại diện = tài khoản đang chạy.
 - **Quản lý tài khoản**: mở/tắt, đổi tên, đổi ảnh đại diện, xóa.
+- **Trả lời tự động (Bot)…**: nhập Bot Token của Zalo Bot Platform, quy tắc từ khóa (mỗi dòng `từ khóa 1, từ khóa 2 => câu trả lời`), tin trả lời mặc định và tùy chọn AI (endpoint, model, API key, system prompt). Thứ tự trả lời: khớp từ khóa → AI → tin mặc định.
 - **Tắt tất cả Zalo**, **Mở Betacom cùng máy Mac**, **Kiểm tra phiên bản mới…**
 
 Lần đầu bấm chuyển tài khoản, macOS có thể hỏi *"Betacom muốn điều khiển Zalo"* — chọn **OK** để Betacom mở lại được cửa sổ Zalo khi bạn đã đóng nó.
@@ -48,7 +50,7 @@ Thoát bản cũ (và các Zalo do bản cũ mở) trước khi mở Betacom l�
 
 ```
 ~/Library/Application Support/Betacom/
-  config.json              danh sách tài khoản
+  config.json              danh sách tài khoản + cài đặt trả lời tự động
   log.txt                  nhật ký kỹ thuật (không chứa tin nhắn)
   profiles/<id>/           dữ liệu Zalo của từng tài khoản + avatar.png
 ```
@@ -68,6 +70,8 @@ Betacom chạy Zalo với biến môi trường `CFFIXED_USER_HOME` trỏ vào `
 | `Sources/Avatar.swift` | Ảnh đại diện (chữ viết tắt hoặc ảnh tự chọn) |
 | `Sources/LoginItem.swift` | Mở cùng máy Mac |
 | `Sources/Prompt.swift` | Hộp thoại |
+| `Sources/Bot.swift` | Trả lời tự động qua Zalo Bot Platform (URLSession; từ khóa, AI tương thích OpenAI) |
+| `Sources/BotSettings.swift` | Cửa sổ cài đặt Trả lời tự động |
 
 ## Giấy phép
 

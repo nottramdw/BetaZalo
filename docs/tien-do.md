@@ -39,8 +39,18 @@ Plan `plans/20261117-pending-bug-fixes`: xong mã 5 phase. Windows build, clippy
 - Rà soát trước khi public: không có secret, token, khóa riêng hay đường dẫn cục bộ trong 33 commit. Thêm `.claude/`, `Thumbs.db` vào `.gitignore`.
 - Đổi URL repo `betacomagency2026/BetaZalo` thành `nottramdw/BetaZalo` trong mã Windows, macOS, `app.rc`, README, `CLAUDE.md`. Tạo repo public `nottramdw/BetaZalo`, đổi remote `origin`, push. Build, clippy, fmt bản Windows đạt.
 
+### 2026-12-20
+
+- Thêm Trả lời tự động (Bot) trên cả hai nền tảng, dùng Zalo Bot Platform chính thức (`https://bot-api.zaloplatforms.com/bot<TOKEN>/<fn>`): `getMe`, `deleteWebhook`, `getUpdates` (long polling 25 giây, lọc `message.text.received`, bỏ qua tin từ bot, chống trùng theo `message_id`) và `sendMessage` (tối đa 2000 ký tự).
+- Windows: thêm `src/bot.rs` (WinHTTP, luồng riêng có cờ dừng), cấu hình `bot` trong `config.rs`, hộp thoại cài đặt trong `dialog.rs`, mục **Cài đặt → Trả lời tự động (Bot)…**, tự chạy khi khởi động và dừng khi thoát. Thêm feature `Win32_Networking_WinHttp` vào `windows-sys`.
+- macOS: thêm `Sources/Bot.swift` (URLSession, luồng riêng), `Sources/BotSettings.swift` (cửa sổ cài đặt AppKit), cấu hình `bot` trong `Store.swift` (tương thích config cũ), mục menu **Trả lời tự động (Bot)…**, tự chạy khi khởi động và dừng khi thoát.
+- Nâng phiên bản 0.4.0 (`Cargo.toml`, `app.rc`, `Info.plist`, `AppDelegate.swift`, README macOS); cập nhật README/PRIVACY hai nền tảng để nêu rõ kết nối mạng chỉ xảy ra khi bật Bot.
+- Kiểm tra Windows: `cargo build --release`, `cargo clippy --release`, `cargo fmt --check` đều đạt. Bản macOS cần GitHub Actions biên dịch và kiểm thử với Bot Token thật.
+
 ## Việc tiếp theo
 
+- Kiểm thử Trả lời tự động với Bot Token thật trên Windows và macOS: `getMe`, nhận tin văn bản, khớp từ khóa, AI fallback, tin mặc định, khôi phục sau khi mất mạng, dừng khi thoát.
+- Kiểm tra bản macOS biên dịch đạt trên GitHub Actions (`build-mac.yml`) sau khi thêm `Bot.swift`, `BotSettings.swift`.
 - Chạy thử bản macOS từ artifact `Betacom-mac.zip` trên máy Mac: mở/tắt, thoát Betacom rồi mở lại (nhận lại phiên), xóa tài khoản đang chạy, "Tắt Zalo và thoát", mở hai bản, chạy từ thư mục Downloads (App Translocation), từ chối quyền Automation, đổi vị trí Zalo.app rồi mở lại Betacom, thoát rồi mở lại ngay trong lúc đang tắt Zalo.
 - Kiểm thử tay bản Windows sau plan sửa lỗi: mở khi MultiZ cũ đang chạy, xóa tài khoản đang chạy, thông báo khi Zalo nhấp nháy taskbar, cuộn bằng touchpad, bật lại khởi động cùng Windows sau khi tắt trong Task Manager.
 - Chưa rõ mutex và class cửa sổ của bản Zaloo, MultiZalo cũ (không có trong lịch sử repo) nên chưa chặn khi chúng đang chạy.

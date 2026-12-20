@@ -10,8 +10,9 @@ Phát triển bởi **Betacom** — https://github.com/nottramdw/BetaZalo
 - Thanh tài khoản thu gọn được, chỉ còn ảnh đại diện.
 - Tự chọn ảnh đại diện cho từng tài khoản để dễ phân biệt.
 - Chạy ẩn dưới khay hệ thống, có thể khởi động cùng Windows.
+- Trả lời tự động tin nhắn đến **Zalo Bot** (tùy chọn): theo từ khóa, câu trả lời mặc định hoặc AI tương thích OpenAI.
 - Một file `.exe` khoảng 0,5 MB, không cần cài, không cần quyền Admin.
-- **Miễn phí, mã nguồn mở, không quảng cáo, không kết nối Internet.** Xem [PRIVACY.md](PRIVACY.md).
+- **Miễn phí, mã nguồn mở, không quảng cáo.** Không kết nối Internet trừ khi bạn bật Trả lời tự động (Bot). Xem [PRIVACY.md](PRIVACY.md).
 
 > Betacom là phần mềm độc lập, không phải sản phẩm chính thức và không liên kết với Zalo / VNG. "Zalo" là nhãn hiệu của chủ sở hữu tương ứng.
 
@@ -27,6 +28,7 @@ Mẹo:
 - Chuột phải vào một tài khoản để đổi tên, đổi màu, **đổi ảnh đại diện**, tắt thông báo riêng, bật/tắt tự mở hoặc xóa.
 - Nút **«** cạnh chữ Betacom để thu gọn thanh tài khoản, **»** để mở rộng lại.
 - **Cài đặt**: thông báo, ẩn nội dung tin trong thông báo, chạy ẩn dưới khay, khởi động cùng Windows.
+- **Cài đặt → Trả lời tự động (Bot)…**: nhập Bot Token của Zalo Bot Platform, quy tắc từ khóa (mỗi dòng `từ khóa 1, từ khóa 2 => câu trả lời`), tin trả lời mặc định và tùy chọn AI (endpoint, model, API key, system prompt). Thứ tự trả lời: khớp từ khóa → AI → tin mặc định.
 - Bấm **Tắt** để tắt một tài khoản; tài khoản đó giữ nguyên trạng thái tắt cho tới khi bạn bấm **Mở Zalo**.
 - **Cài đặt → Kiểm tra phiên bản mới** mở trang https://github.com/nottramdw/BetaZalo/releases (Betacom không tự kết nối mạng để kiểm tra).
 - Nếu Zalo hiện trắng/đen hoặc không gõ được chữ khi nhúng: **Cài đặt → Hiển thị: cửa sổ Zalo gắn kèm**.
@@ -54,6 +56,7 @@ Khi mở lần đầu, dữ liệu của bản cũ trong `%LOCALAPPDATA%\MultiZ`
 | `src/ui.rs` | Vẽ giao diện (GDI+ / GDI) |
 | `src/actions.rs` | Menu, hộp thoại, các thao tác của người dùng |
 | `src/watcher.rs` | Phát hiện tin mới qua UI Automation (luồng riêng) |
+| `src/bot.rs` | Trả lời tự động qua Zalo Bot Platform (WinHTTP, luồng riêng; từ khóa, AI tương thích OpenAI) |
 | `src/tray.rs` | Biểu tượng khay hệ thống và thông báo |
 | `src/avatar.rs` | Ảnh đại diện tự chọn |
 | `src/dialog.rs`, `src/tooltip.rs`, `src/gfx.rs`, `src/config.rs`, `src/util.rs` | Phần phụ trợ |

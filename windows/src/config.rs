@@ -22,10 +22,60 @@ pub struct Account {
     pub muted: bool,
 }
 
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+pub struct BotRule {
+    #[serde(default)]
+    pub keywords: Vec<String>,
+    #[serde(default)]
+    pub reply: String,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct BotAi {
+    #[serde(default)]
+    pub enabled: bool,
+    #[serde(default)]
+    pub endpoint: String,
+    #[serde(default)]
+    pub model: String,
+    #[serde(default)]
+    pub api_key: String,
+    #[serde(default)]
+    pub system_prompt: String,
+}
+
+impl Default for BotAi {
+    fn default() -> Self {
+        BotAi {
+            enabled: false,
+            endpoint: String::new(),
+            model: String::new(),
+            api_key: String::new(),
+            system_prompt: "Trả lời ngắn gọn, lịch sự bằng tiếng Việt.".to_string(),
+        }
+    }
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+pub struct BotConfig {
+    #[serde(default)]
+    pub enabled: bool,
+    #[serde(default)]
+    pub token: String,
+    #[serde(default)]
+    pub rules: Vec<BotRule>,
+    #[serde(default)]
+    pub fallback: String,
+    #[serde(default)]
+    pub ai: BotAi,
+}
+
 #[derive(Serialize, Deserialize, Debug)]
 pub struct Config {
     #[serde(default)]
     pub accounts: Vec<Account>,
+    #[serde(default)]
+    pub bot: BotConfig,
     #[serde(default)]
     pub zalo_path: Option<String>,
     #[serde(default = "yes")]
@@ -50,6 +100,7 @@ impl Default for Config {
     fn default() -> Self {
         Config {
             accounts: vec![],
+            bot: BotConfig::default(),
             zalo_path: None,
             embed: true,
             selected: None,

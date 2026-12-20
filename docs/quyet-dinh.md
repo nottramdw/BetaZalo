@@ -20,3 +20,4 @@
 - 2026-11-17: Bản macOS được build trên GitHub Actions (`.github/workflows/build-mac.yml`, `macos-latest`) khi `mac/**` đổi hoặc chạy tay; tải `Betacom-mac.zip` từ artifact của lần chạy.
 - 2026-11-17: macOS: mở lại Betacom khi đang chạy (cùng bản hoặc bản sao khác) thì bật menu thanh menu; biểu tượng bị che thì bật menu tại con trỏ chuột.
 - 2026-11-20: Chuyển repo sang tài khoản cá nhân `nottramdw/BetaZalo` (public) để tránh phí org; liên kết trang chủ, kiểm tra phiên bản và tài liệu trỏ tới repo mới. Public toàn bộ cây thư mục, kể cả `CLAUDE.md`, `docs/`, `plans/`; giữ email commit hiện tại; `.claude/` bị ignore.
+- 2026-12-20: Thêm Trả lời tự động qua Zalo Bot Platform chính thức (Bot Token + `getUpdates` + `sendMessage`) cho cả Windows (WinHTTP) và macOS (URLSession), không dùng UI Automation để gửi tin. Thứ tự trả lời: khớp từ khóa → AI tương thích OpenAI (tùy chọn) → tin trả lời mặc định. Cấu hình lưu trong `config.json` khóa `bot`; nâng phiên bản lên 0.4.0.

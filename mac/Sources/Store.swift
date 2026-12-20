@@ -22,11 +22,84 @@ struct Account: Codable, Equatable {
     }
 }
 
+struct BotRule: Codable, Equatable {
+    var keywords: [String]
+    var reply: String
+
+    init(keywords: [String], reply: String) {
+        self.keywords = keywords
+        self.reply = reply
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        keywords = try c.decodeIfPresent([String].self, forKey: .keywords) ?? []
+        reply = try c.decodeIfPresent(String.self, forKey: .reply) ?? ""
+    }
+}
+
+struct BotAI: Codable, Equatable {
+    static let defaultPrompt = "Trả lời ngắn gọn, lịch sự bằng tiếng Việt."
+
+    var enabled: Bool
+    var endpoint: String
+    var model: String
+    var apiKey: String
+    var systemPrompt: String
+
+    init(enabled: Bool = false, endpoint: String = "", model: String = "", apiKey: String = "", systemPrompt: String = BotAI.defaultPrompt) {
+        self.enabled = enabled
+        self.endpoint = endpoint
+        self.model = model
+        self.apiKey = apiKey
+        self.systemPrompt = systemPrompt
+    }
+
+    enum CodingKeys: String, CodingKey {
+        case enabled, endpoint, model, apiKey = "api_key", systemPrompt = "system_prompt"
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+        endpoint = try c.decodeIfPresent(String.self, forKey: .endpoint) ?? ""
+        model = try c.decodeIfPresent(String.self, forKey: .model) ?? ""
+        apiKey = try c.decodeIfPresent(String.self, forKey: .apiKey) ?? ""
+        systemPrompt = try c.decodeIfPresent(String.self, forKey: .systemPrompt) ?? BotAI.defaultPrompt
+    }
+}
+
+struct BotConfig: Codable, Equatable {
+    var enabled: Bool
+    var token: String
+    var rules: [BotRule]
+    var fallback: String
+    var ai: BotAI
+
+    init(enabled: Bool = false, token: String = "", rules: [BotRule] = [], fallback: String = "", ai: BotAI = BotAI()) {
+        self.enabled = enabled
+        self.token = token
+        self.rules = rules
+        self.fallback = fallback
+        self.ai = ai
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? false
+        token = try c.decodeIfPresent(String.self, forKey: .token) ?? ""
+        rules = try c.decodeIfPresent([BotRule].self, forKey: .rules) ?? []
+        fallback = try c.decodeIfPresent(String.self, forKey: .fallback) ?? ""
+        ai = try c.decodeIfPresent(BotAI.self, forKey: .ai) ?? BotAI()
+    }
+}
+
 final class Store {
     static let shared = Store()
 
     let root: URL
     private(set) var accounts: [Account] = []
+    private(set) var bot = BotConfig()
     private(set) var readOnly = false
     private var loading = false
     var zaloPath: String? {
@@ -42,6 +115,7 @@ final class Store {
     private struct ConfigFile: Codable {
         var accounts: [Account]
         var zaloPath: String?
+        var bot: BotConfig?
     }
 
     var configURL: URL { root.appendingPathComponent("config.json") }
@@ -91,6 +165,7 @@ final class Store {
             loading = true
             accounts = valid
             zaloPath = file.zaloPath
+            bot = file.bot ?? BotConfig()
             loading = false
         } catch {
             if backupConfig() {
@@ -116,7 +191,7 @@ final class Store {
 
     func save() {
         guard !readOnly else { return }
-        let file = ConfigFile(accounts: accounts, zaloPath: zaloPath)
+        let file = ConfigFile(accounts: accounts, zaloPath: zaloPath, bot: bot)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         do {
@@ -125,6 +200,11 @@ final class Store {
         } catch {
             writeLog("Không lưu được config.json: \(error)")
         }
+    }
+
+    func setBot(_ config: BotConfig) {
+        bot = config
+        save()
     }
 
     func profileURL(_ id: String) -> URL {
