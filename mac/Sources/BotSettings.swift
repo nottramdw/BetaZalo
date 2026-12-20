@@ -84,7 +84,7 @@ final class BotSettingsController: NSObject, NSWindowDelegate {
         rulesTextView.isHorizontallyResizable = false
         rulesTextView.autoresizingMask = [.width]
         rulesTextView.textContainer?.widthTracksTextView = true
-        rulesTextView.textContainer?.containerSize = NSSize(width: 0, height: .greatestFiniteMagnitude)
+        rulesTextView.textContainer?.containerSize = NSSize(width: 0, height: CGFloat.greatestFiniteMagnitude)
         rulesTextView.string = BotSupport.rulesToText(config.rules)
         rulesScroll.documentView = rulesTextView
         rulesScroll.heightAnchor.constraint(equalToConstant: 140).isActive = true
