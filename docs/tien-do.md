@@ -45,7 +45,7 @@ Plan `plans/20261117-pending-bug-fixes`: xong mã 5 phase. Windows build, clippy
 - Windows: thêm `src/bot.rs` (WinHTTP, luồng riêng có cờ dừng), cấu hình `bot` trong `config.rs`, hộp thoại cài đặt trong `dialog.rs`, mục **Cài đặt → Trả lời tự động (Bot)…**, tự chạy khi khởi động và dừng khi thoát. Thêm feature `Win32_Networking_WinHttp` vào `windows-sys`.
 - macOS: thêm `Sources/Bot.swift` (URLSession, luồng riêng), `Sources/BotSettings.swift` (cửa sổ cài đặt AppKit), cấu hình `bot` trong `Store.swift` (tương thích config cũ), mục menu **Trả lời tự động (Bot)…**, tự chạy khi khởi động và dừng khi thoát.
 - Nâng phiên bản 0.4.0 (`Cargo.toml`, `app.rc`, `Info.plist`, `AppDelegate.swift`, README macOS); cập nhật README/PRIVACY hai nền tảng để nêu rõ kết nối mạng chỉ xảy ra khi bật Bot.
-- Kiểm tra Windows: `cargo build --release`, `cargo clippy --release`, `cargo fmt --check` đều đạt. Bản macOS cần GitHub Actions biên dịch và kiểm thử với Bot Token thật.
+- Kiểm tra Windows: `cargo build --release`, `cargo clippy --release`, `cargo fmt --check` đều đạt. Bản macOS biên dịch và smoke test đạt trên GitHub Actions (`build-mac.yml`, run 50594787668); chưa kiểm thử với Bot Token thật trên máy Mac.
 
 ## Việc tiếp theo
 
